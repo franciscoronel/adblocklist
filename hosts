@@ -199,3 +199,14 @@
 0.0.0.0 ironsourcedelivery.net
 0.0.0.0 moloco.com
 0.0.0.0 tradplusad.com
+# -------------------------------------
+# POLINRIDER C2 (threat intel, DPRK supply-chain loader)  (8)
+# -------------------------------------
+0.0.0.0 260120.vercel.app
+0.0.0.0 default-configuration.vercel.app
+0.0.0.0 vscode-settings-bootstrap.vercel.app
+0.0.0.0 vscode-settings-config.vercel.app
+0.0.0.0 vscode-bootstrapper.vercel.app
+0.0.0.0 vscode-load-config.vercel.app
+0.0.0.0 accurasofthire.com
+0.0.0.0 huntrole.org

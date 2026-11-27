@@ -17,7 +17,7 @@ Pi-hole, AdGuard Home, Unbound or a hosts file.
 
 **Subscribe:** `https://raw.githubusercontent.com/franciscoronel/adblocklist/main/hosts`
 
-**Unique domains: 139** · updated 2 November 2026 (UTC)
+**Unique domains: 147** · updated 27 November 2026 (UTC)
 
 ## What is in it
 
@@ -27,6 +27,14 @@ on the device. Nothing here was guessed from "typical ad SDK domains", and nothi
 listed — this file names ad-serving infrastructure only. Hosts that are *declared* but not *named*
 (the adapter bundles in AppLovin MAX's waterfall config) are covered by the network's live
 endpoints, found by DNS, plus an apex entry in the declared-only section.
+
+One exception: the final **POLINRIDER C2** section is published threat intelligence, not
+APK-derived. PolinRider is the DPRK-linked supply-chain campaign (OpenSourceMalware / SafeDep /
+Sonatype, 2026) that poisons GitHub repos and npm packages; these are the C2 hosts its
+`.vscode/tasks.json` curl-to-shell vector and fake-interview lure resolve. The campaign's C2 *IPs*
+are blocked at the router (pfSense alias `hermesblocklist`), not here — these entries stop the
+DNS side. Provenance: OSM `PolinRider` dossier C2 section + SafeDep Python-loader report
+(2026-11-24). Added 2026-11-27.
 
 | family | entries | note |
 |---|---|---|
@@ -44,6 +52,7 @@ endpoints, found by DNS, plus an apex entry in the declared-only section.
 | TAPJOY offer-wall | 1 | `api.tapjoy.com` |
 | SAFEDK OFFER-WALL (source of the sponsored auto-installs) | 2 | |
 | Declared only in the mediation waterfall config | 9 | apex fallbacks (InMobi, IronSource, Chartboost, Moloco, bidmachine.io, tradplusad.com …) |
+| POLINRIDER C2 (threat intel — not ads) | 8 | attacker C2 subdomains hosted on Vercel + fake-recruitment domains; apex `vercel.app` is **not** blocked (shared hosting) |
 
 Sections that matter most:
 
